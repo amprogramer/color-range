@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Color Range</title>
+    <style>
+      body {
+        margin: 30px;
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+      input[type="range"] {
+        width: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <label>Red</label>
+    <input type="range" id="red" min="0" max="255" value="0" />
+
+    <label>Green</label>
+    <input type="range" id="green" min="0" max="255" value="0" />
+
+    <label>Blue</label>
+    <input type="range" id="blue" min="0" max="255" value="0" />
+
+    <p id="coloredText">
+      Change the 3 Color Ranges above and observe my color Change
+    </p>
+
+    <script>
+      const red = document.getElementById("red");
+      const green = document.getElementById("green");
+      const blue = document.getElementById("blue");
+      const text = document.getElementById("coloredText");
+
+      function updateColor() {
+        const r = red.value;
+        const g = green.value;
+        const b = blue.value;
+        text.style.color = `rgb(${r}, ${g}, ${b})`;
+      }
+
+      red.addEventListener("input", updateColor);
+      green.addEventListener("input", updateColor);
+      blue.addEventListener("input", updateColor);
+    </script>
+  </body>
+</html>
